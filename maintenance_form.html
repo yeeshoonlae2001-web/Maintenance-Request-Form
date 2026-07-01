@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCC - Maintenance Request Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: sans-serif; padding: 20px; color: #334155; }
+        .main-card { background: white; border-radius: 12px; box-shadow: 0 0 25px rgba(0,0,0,0.05); max-width: 1150px; margin: auto; padding: 35px; border: 1px solid #e2e8f0; }
+        .section-header { border-left: 4px solid #3b82f6; padding-left: 12px; margin: 25px 0; font-weight: bold; font-size: 1rem; color: #1e293b; }
+        .header-label { background-color: #f8fafc; color: #64748b; font-size: 0.85rem; padding: 8px 15px; border: 1px solid #e2e8f0; font-weight: 600; }
+        .header-value { padding: 8px 15px; border: 1px solid #e2e8f0; font-size: 0.85rem; }
+        .flow-container { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding: 25px 15px; background: #fafafa; border-radius: 15px; border: 1px dashed #cbd5e1; overflow-x: auto; }
+        .flow-step { min-width: 185px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .flow-active { border: 2px solid #3b82f6; background-color: #eff6ff; }
+        .flow-step h5 { font-size: 0.8rem; font-weight: 800; color: #475569; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; text-align: center; }
+        .flow-step select { width: 100%; font-size: 0.75rem; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; margin-bottom: 8px; outline: none; background-color: #fff; cursor: pointer; }
+        .flow-arrow { color: #94a3b8; font-size: 1.5rem; padding: 0 5px; }
+        table th { background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.85rem; padding: 10px; border: 1px solid #e2e8f0; text-align: center; }
+        table td { border: 1px solid #e2e8f0; padding: 8px; }
+        .btn-add { border: 1.5px solid #3b82f6; color: #3b82f6; padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; transition: 0.2s; cursor: pointer; }
+        .btn-add:hover { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <!-- Header Section -->
+    <div class="grid grid-cols-6 border-collapse">
+        <div class="col-span-2 row-span-3 flex flex-col items-center justify-center border border-e2e8f0 p-4">
+            <h1 class="text-3xl font-extrabold tracking-tighter"><span class="text-red-500">B</span><span class="text-yellow-500">C</span><span class="text-green-500">C</span></h1>
+            <p class="text-[9px] font-bold text-slate-500 uppercase">Jewelry Mfg. Company Limited</p>
+        </div>
+        <div class="header-label">Document</div><div class="header-value">BCC-FN-001</div>
+        <div class="header-label">Doc No</div><div class="header-value text-slate-400 font-semibold">[Auto]</div>
+        <div class="header-label">Doc Name</div><div class="header-value font-bold text-slate-700">Maintenance Request Form</div>
+        <div class="header-label">Page</div><div class="header-value">Page: 1</div>
+        <div class="header-label">Department</div>
+        <div class="header-value">
+            <select id="headerDept" class="w-full bg-transparent outline-none">
+                <option value="GA 總務部" selected>GA 總務部</option>
+                <option value="HR 人事部">HR 人事部</option>
+                <option value="FN 財務部">FN 財務部</option>
+                <option value="PD 生產部">PD 生產部</option>
+                <option value="CO 管理部">CO 管理部</option>
+                <option value="PT 電鍍部">PT 電鍍部</option>
+                <option value="RD 研發部">RD 研發部</option>
+                <option value="SD 業務部">SD 業務部</option>
+            </select>
+        </div>
+        <div class="header-label">Date</div>
+        <div class="header-value flex justify-between items-center">
+            <input type="text" id="applyDate" class="bg-transparent w-full outline-none" value="11 / 06 / 2026">
+            <i class="fa-regular fa-calendar text-slate-400"></i>
+        </div>
+        <div class="header-label col-span-2">Payee / Supplier</div>
+        <div class="header-value col-span-2"><input type="text" id="payeeSupplier" class="w-full bg-transparent font-semibold outline-none" placeholder="请在此输入名称 (Enter Supplier)"></div>
+        <div class="header-label">Currency</div>
+        <div class="header-value font-bold">MMK</div>
+    </div>
+
+    <form id="maintenanceForm">
+        <!-- Section 1: Categories (Image 1 Style - 4 Columns) -->
+        <div class="section-header">一、維修與項目類別選擇</div>
+        <div class="grid grid-cols-4 gap-6 border p-5 rounded-xl bg-slate-50/30">
+            <div>
+                <div class="text-blue-600 font-bold text-sm mb-3 border-b pb-1">水電與系統工程</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Electrical"> 電氣與照明 (Electrical)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Plumbing"> 給排水與管道 (Plumbing)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="HVAC"> 空調與通風 (HVAC)</div>
+            </div>
+            <div>
+                <div class="text-blue-600 font-bold text-sm mb-3 border-b pb-1">資訊科技與安全</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Computer"> 電腦設備 (Computer/IT)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Network"> 網路系統 (Network)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="CCTV"> 監視系統 (CCTV)</div>
+            </div>
+            <div>
+                <div class="text-blue-600 font-bold text-sm mb-3 border-b pb-1">車輛維修 (Car Repair)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Maintenance"> 定期保養 (Maintenance)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Parts"> 零件更換 (Parts)</div>
+            </div>
+            <div>
+                <div class="text-blue-600 font-bold text-sm mb-3 border-b pb-1">廠房與環境</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Civil"> 建築工程 (Civil)</div>
+                <div class="flex items-center gap-2 mb-2 text-[11px]"><input type="checkbox" name="cat" value="Dormitory"> 宿舍維修 (Dormitory)</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Items Table -->
+        <div class="section-header">二、零件採購與耗材項目明細</div>
+        <table class="w-full text-sm">
+            <thead>
+                <tr><th width="60">序號</th><th>項目說明 (Description)</th><th width="100">單位</th><th width="100">數量</th><th width="150">單價</th><th width="150">金額</th></tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td align="center">1</td>
+                    <td><input type="text" class="w-full p-1 border rounded desc outline-none" placeholder="請輸入項目名稱"></td>
+                    <td><select class="w-full p-1 border rounded outline-none"><option>pcs</option><option>set</option><option>box</option></select></td>
+                    <td><input type="number" class="w-full p-1 border rounded text-center qty outline-none" value="0" oninput="calculate()"></td>
+                    <td><input type="number" class="w-full p-1 border rounded text-center price outline-none" value="0.00" oninput="calculate()"></td>
+                    <td align="right" class="row-total font-bold px-4 text-blue-600">0.00</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="bg-slate-50">
+                    <td colspan="5" align="right" class="p-2 font-bold text-slate-600">總計 (TOTAL):</td>
+                    <td align="right" id="grandTotal" class="p-2 font-bold text-blue-600 px-4">0.00</td>
+                </tr>
+            </tfoot>
+        </table>
+        <button type="button" class="btn-add mt-4" onclick="addRow()">+ 增加項目 (Add Item)</button>
+
+        <!-- Section 3: Approval Flow -->
+        <div class="section-header">三、審批簽核流程 (五級審批 Flow)</div>
+        <div class="flow-container">
+            <!-- Steps 1 to 5 -->
+            <div class="flow-step flow-active">
+                <h5>1. 申請人 (Applicant)</h5>
+                <select id="s1Dept" onchange="updateUsers('s1Dept', 's1User')">
+                    <option value="GA 總務部" selected>GA 總務部</option><option value="HR 人事部">HR 人事部</option><option value="FN 財務部">FN 財務部</option>
+                    <option value="PD 生產部">PD 生產部</option><option value="CO 管理部">CO 管理部</option><option value="PT 電鍍部">PT 電鍍部</option>
+                    <option value="RD 研發部">RD 研發部</option><option value="SD 業務部">SD 業務部</option>
+                </select>
+                <select id="s1User"></select>
+            </div>
+            <div class="flow-arrow">➔</div>
+
+            <div class="flow-step">
+                <h5>2. 一級審批 (1st APRV)</h5>
+                <select id="s2Dept" onchange="updateUsers('s2Dept', 's2User')">
+                    <option value="GA 總務部" selected>GA 總務部</option><option value="HR 人事部">HR 人事部</option><option value="FN 財務部">FN 財務部</option>
+                    <option value="PD 生產部">PD 生產部</option><option value="CO 管理部">CO 管理部</option><option value="PT 電鍍部">PT 電鍍部</option>
+                    <option value="RD 研發部">RD 研發部</option><option value="SD 業務部">SD 業務部</option>
+                </select>
+                <select id="s2User"></select>
+            </div>
+            <div class="flow-arrow">➔</div>
+
+            <div class="flow-step">
+                <h5>3. 採購 (Purchase)</h5>
+                <select id="s3Dept" onchange="updateUsers('s3Dept', 's3User')">
+                    <option value="GA 總務部" selected>GA 總務部</option><option value="HR 人事部">HR 人事部</option><option value="FN 財務部">FN 財務部</option>
+                    <option value="PD 生產部">PD 生產部</option><option value="CO 管理部">CO 管理部</option><option value="PT 電鍍部">PT 電鍍部</option>
+                    <option value="RD 研發部">RD 研發部</option><option value="SD 業務部">SD 業務部</option>
+                </select>
+                <select id="s3User"></select>
+            </div>
+            <div class="flow-arrow">➔</div>
+
+            <div class="flow-step">
+                <h5>4. 部門主管 (Manager)</h5>
+                <select id="s4Dept" onchange="updateUsers('s4Dept', 's4User')">
+                    <option value="GA 總務部" selected>GA 總務部</option><option value="HR 人事部">HR 人事部</option><option value="FN 財務部">FN 財務部</option>
+                    <option value="PD 生產部">PD 生產部</option><option value="CO 管理部">CO 管理部</option><option value="PT 電鍍部">PT 電鍍部</option>
+                    <option value="RD 研發部">RD 研發部</option><option value="SD 業務部">SD 業務部</option>
+                </select>
+                <select id="s4User"></select>
+            </div>
+            <div class="flow-arrow">➔</div>
+
+            <div class="flow-step">
+                <h5>5. 總審批 (Gen. APRV)</h5>
+                <select id="s5Dept" onchange="updateUsers('s5Dept', 's5User')">
+                    <option value="GA 總務部" selected>GA 總務部</option><option value="HR 人事部">HR 人事部</option><option value="FN 財務部">FN 財務部</option>
+                    <option value="PD 生產部">PD 生產部</option><option value="CO 管理部">CO 管理部</option><option value="PT 電鍍部">PT 電鍍部</option>
+                    <option value="RD 研發部">RD 研發部</option><option value="SD 業務部">SD 業務部</option>
+                </select>
+                <select id="s5User"></select>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="flex justify-between items-center mt-10 pt-6 border-t">
+            <div class="text-orange-600 font-bold bg-orange-50 px-4 py-2 rounded-full border border-orange-200">
+                <input type="checkbox"> <i class="fa-solid fa-lock"></i> 機密單據 (Confidential)
+            </div>
+            <div class="flex gap-4">
+                <button type="button" class="bg-violet-600 text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-sm flex items-center gap-2"><i class="fa-solid fa-paperclip"></i> 上傳單據 (0)</button>
+                <button type="submit" class="bg-emerald-500 text-white px-10 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2"><i class="fa-solid fa-rocket"></i> 送出申請 Submit</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzxl0k35z-PrvAR9hmXa62VhCQIkyYHcU1yphUuqJZhL470aKhkcu0ss-YPK366SJrZoA/exec';
+    
+    const staffData = {
+        "GA 總務部": ["User", "Ni Ni", "PR-Tina", "Shoon", "明欣"],
+        "SD 業務部": ["User", "Win"],
+        "RD 研發部": ["User", "Daphen", "RD-001"],
+        "PT 電鍍部": ["User", "FANG DAN", "Thazin"],
+        "CO 管理部": ["User", "Edge", "Hugo"],
+        "PD 生產部": ["User", "Khin Pyar", "LI CHUN YU", "LiuYishi", "TanGuolin", "U Myo Lwin", "Wen Wen", "Yang", "Zin Moe Wai"],
+        "FN 財務部": ["User", "Joanna", "Nwe", "Wah", "Zay Yar"],
+        "HR 人事部": ["User", "Cho 助理", "Hugo", "小吴吴"]
+    };
+
+    function updateUsers(deptId, userId) {
+        const dVal = document.getElementById(deptId).value;
+        const uSelect = document.getElementById(userId);
+        uSelect.innerHTML = "";
+        const list = staffData[dVal] || ["User"];
+        list.forEach(name => {
+            let opt = document.createElement("option");
+            opt.value = name; opt.text = name;
+            uSelect.add(opt);
+        });
+    }
+
+    function addRow() {
+        const b = document.getElementById("tableBody"); const r = b.insertRow();
+        r.innerHTML = `<td align="center">${b.rows.length}</td><td><input type="text" class="w-full p-1 border rounded desc outline-none"></td><td><select class="w-full p-1 border rounded outline-none"><option>pcs</option><option>set</option></select></td><td><input type="number" class="w-full p-1 border rounded text-center qty outline-none" value="0" oninput="calculate()"></td><td><input type="number" class="w-full p-1 border rounded text-center price outline-none" value="0.00" oninput="calculate()"></td><td align="right" class="row-total font-bold px-4 text-blue-600">0.00</td>`;
+    }
+
+    function calculate() {
+        let gt = 0; document.querySelectorAll("#tableBody tr").forEach(row => {
+            const q = parseFloat(row.querySelector(".qty").value) || 0;
+            const p = parseFloat(row.querySelector(".price").value) || 0;
+            const amt = q * p; row.querySelector(".row-total").innerText = amt.toFixed(2); gt += amt;
+        });
+        document.getElementById("grandTotal").innerText = gt.toFixed(2);
+    }
+
+    document.getElementById("maintenanceForm").onsubmit = e => {
+        e.preventDefault();
+        const cats = Array.from(document.querySelectorAll('input[name="cat"]:checked')).map(c => c.value).join(", ");
+        const items = Array.from(document.querySelectorAll("#tableBody tr")).map(r => r.querySelector(".desc").value).filter(v => v).join(" | ");
+        const data = {
+            date: document.getElementById("applyDate").value,
+            department: document.getElementById("headerDept").value,
+            applicant: document.getElementById("s1User").value,
+            supplier: document.getElementById("payeeSupplier").value,
+            categories: cats,
+            total: document.getElementById("grandTotal").innerText,
+            items: items
+        };
+        fetch(scriptURL, { method: 'POST', body: JSON.stringify(data)})
+        .then(() => alert("အောင်မြင်စွာ ပေးပို့ပြီးပါပြီ!"))
+        .catch(err => alert("Error: " + err.message));
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+        ['s1','s2','s3','s4','s5'].forEach(s => updateUsers(s+'Dept', s+'User'));
+    });
+</script>
+</body>
+</html>
